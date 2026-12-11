@@ -1,12 +1,17 @@
 import express from "express";
 import movieRoutes from "./routes/movies.route.js";
-const app=express();
-const PORT=3000;
+import connectDB from "./lib/db.js";
+const app = express();
+const PORT = 3000;
 
-app.get('/',(req, res)=>{
-    res.send("Hello World");
-})
+app.get("/", (req, res) => {
+  res.send("Hello World");
+});
+// Connect DB
+connectDB()
 
-app.use("/movies",movieRoutes)
+app.use("/movies", movieRoutes);
 
-app.listen(PORT,()=>{console.log(`Local Host is Running in http://localhost:${PORT}`)});
+app.listen(PORT, () => {
+  console.log(`Local Host is Running in http://localhost:${PORT}`);
+});
