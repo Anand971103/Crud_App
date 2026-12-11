@@ -7,6 +7,11 @@ const PORT = 3000;
 app.get("/", (req, res) => {
   res.send("Hello World");
 });
+
+// Data Understanding MiddleWare
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
+
 // Connect DB
 connectDB()
 

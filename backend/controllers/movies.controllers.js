@@ -3,7 +3,10 @@
 };
 
  export const MovieCreate=(req, res)=>{
-     res.send("New Movie Created");
+    //  res.send("New Movie Created");
+// Required id, title, description
+    console.log(req.body)
+    return res.json(req.body)
 };
  export const MovieUpdate=(req, res)=>{
      res.send("Upated the Movie");
